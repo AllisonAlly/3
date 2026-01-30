@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>无情道 合欢宗旁观实录</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --paper: #f2eadd;
+      --ink: #2b2b2b;
+      --red: #8f3a3a;
+      --blood: #c0392b;
+      --blue: #3a5a8f;
+      --gold: #b8860b;
+    }
+
+    html, body {
+      margin: 0; padding: 0;
+      width: 100%; height: 100%;
+      background-color: var(--paper);
+      overflow: hidden;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Noto Serif SC', serif;
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .font-art { font-family: 'Ma Shan Zheng', cursive; }
+
+    .game-wrapper {
+      width: 100vw; height: 100vh;
+      background-color: var(--paper);
+      background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 16c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm0-2c3.314 0 6-2.686 6-6s-2.686-6-6-6-6 2.686-6 6 2.686 6 6 6zm33.414-6l5.95-5.95L45.95.636 40 6.586 34.05.636 32.636 2.05 38.586 8l-5.95 5.95 1.414 1.414L40 9.414l5.95 5.95 1.414-1.414L41.414 8zM40 48c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm0-2c3.314 0 6-2.686 6-6s-2.686-6-6-6-6 2.686-6 6 2.686 6 6 6zM9.414 40l5.95-5.95-1.414-1.414L8 38.586l-5.95-5.95L.636 34.05 6.586 40l-5.95 5.95 1.414 1.414L8 41.414l5.95 5.95 1.414-1.414L9.414 40z' fill='%239C92AC' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    @media (min-width: 1024px) or (orientation: landscape) and (min-width: 600px) {
+      .game-wrapper { flex-direction: row; }
+      .header {
+        width: 340px !important;
+        height: 100vh !important;
+        flex-direction: column !important;
+        border-right: 3px solid #dcd3c9;
+        border-bottom: none !important;
+        padding: 40px 25px !important;
+        justify-content: flex-start !important;
+        gap: 40px;
+        background: rgba(242, 234, 221, 0.7);
+      }
+      .main-content-area { flex: 1; height: 100vh; }
+      .stat-container { width: 100% !important; flex-direction: column !important; gap: 20px !important; margin: 0 !important; }
+      .stat-box { width: 100% !important; }
+      .footer { padding: 25px 40px !important; }
+    }
+
+    .header {
+      padding: 15px 20px;
+      border-bottom: 2px solid #dcd3c9;
+      background: rgba(242, 234, 221, 0.95);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .stat-container { display: flex; gap: 12px; flex: 1; margin-left: 20px; }
+    .stat-box { display: flex; flex-direction: column; width: 32%; font-size: 0.8rem; }
+    .stat-label { display: flex; justify-content: space-between; margin-bottom: 4px; color: #555; font-weight: bold; }
+    .bar-bg { height: 10px; background: #dcd3c9; border-radius: 5px; overflow: hidden; }
+    .bar-fill { height: 100%; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+
+    .main-content-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+    #log-container { flex: 1; overflow-y: auto; padding: 25px; scroll-behavior: smooth; }
+
+    .log-item { margin-bottom: 18px; line-height: 2; font-size: 1.05rem; animation: slideIn 0.3s ease-out; }
+    .log-you { color: #2e5c55; font-weight: bold; }
+    .log-event { color: #8f3a3a; background: rgba(143, 58, 58, 0.05); padding: 15px; border-radius: 8px; border-left: 5px solid #8f3a3a; }
+    .log-feud { color: #c0392b; background: rgba(192, 57, 43, 0.08); padding: 15px; border-radius: 8px; border-left: 5px solid #c0392b; font-weight: bold; }
+    .log-system { color: #666; font-style: italic; font-size: 0.95rem; text-align: center; margin: 25px 0; border-top: 1px dashed #ccc; border-bottom: 1px dashed #ccc; padding: 10px 0; }
+    .log-moment { font-family: 'Ma Shan Zheng'; font-size: 1.5rem; color: #b8860b; text-align: center; margin: 25px 0; }
+
+    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .footer {
+      padding: 12px;
+      background: #e8e2d6;
+      border-top: 2px solid #dcd3c9;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      z-index: 20;
+      padding-bottom: env(safe-area-inset-bottom, 12px);
+    }
+
+    .btn-action {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: #fdfbf7;
+      border: 1px solid #bbb;
+      border-radius: 12px;
+      padding: 15px 0;
+      cursor: pointer;
+      transition: all 0.2s;
+      z-index: 30;
+    }
+    .btn-action:active { transform: scale(0.95); background: #eee; }
+    .btn-icon { font-size: 1.6rem; margin-bottom: 6px; color: var(--gold); }
+    .btn-label { font-size: 0.9rem; font-weight: bold; }
+
+    .modal {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal.show { opacity: 1; pointer-events: auto; }
+
+    .modal-content {
+      background: #f7f2e9;
+      width: 95%;
+      max-width: 500px;
+      max-height: 85%;
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes popUp { from { transform: scale(0.9); } to { transform: scale(1); } }
+
+    .modal-header {
+      padding: 20px;
+      border-bottom: 1px solid #ddd;
+      display: flex; justify-content: space-between; align-items: center;
+      background: #fff; border-radius: 9px 9px 0 0;
+    }
+    .modal-title { font-family: 'Ma Shan Zheng'; font-size: 1.8rem; color: var(--red); }
+    .modal-body { overflow-y: auto; padding: 25px; }
+
+    .list-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px; background: white;
+      margin-bottom: 12px; border: 1px solid #ccc;
+      border-radius: 10px; cursor: pointer;
+    }
+    .link-name { border-bottom: 2px solid var(--red); cursor: pointer; color: var(--red); font-weight: bold; }
+    .feud-name { color: var(--blood); border-bottom: 2px solid var(--blood); font-weight: 900; }
+
+    #start-screen {
+      position: absolute; inset: 0;
+      background: var(--paper); z-index: 200;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 40px; text-align: center;
+    }
+
+    .floater { position: absolute; pointer-events: none; font-weight: bold; font-size: 1.3rem; animation: floatUp 1.2s forwards; z-index: 999; text-shadow: 1px 1px 0 #fff; }
+    @keyframes floatUp { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-100px); opacity: 0; } }
+
+    .reason-box {
+      margin-top: 25px; padding: 20px;
+      background: rgba(255,255,255,0.06);
+      border: 2px dashed rgba(255,255,255,0.6);
+      font-size: 1rem; color: #ddd; text-align: left;
+      border-radius: 10px;
+    }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 10px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.08);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="game-wrapper">
+
+  <div class="header">
+    <div>
+      <div class="font-art text-5xl md:text-6xl text-[#8f3a3a] mb-4">无情道</div>
+      <div class="text-lg text-gray-600 font-bold mb-2">
+        第 <span id="year-disp" class="text-2xl text-[#2b2b2b]">1</span> 年 · <span id="identity-disp" class="text-[#3a5a8f]">本相</span>
+      </div>
+      <div class="text-sm text-gray-500">
+        道号：<span id="player-name-display" class="text-[#2b2b2b] font-bold">云无心</span>
+      </div>
+    </div>
+
+    <div class="stat-container">
+      <div class="stat-box">
+        <div class="stat-label"><span>断情 (道心)</span><span id="val-dq">100</span></div>
+        <div class="bar-bg"><div id="bar-dq" class="bar-fill bg-[#3a5a8f]" style="width: 50%"></div></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label"><span>尘缘 (羁绊)</span><span id="val-cy">0</span></div>
+        <div class="bar-bg"><div id="bar-cy" class="bar-fill bg-[#8f3a3a]" style="width: 0%"></div></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label"><span>声望 (江湖)</span><span id="val-sw">0</span></div>
+        <div class="bar-bg"><div id="bar-sw" class="bar-fill bg-[#b8860b]" style="width: 0%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-content-area">
+    <div id="log-container"></div>
+
+    <div class="footer">
+      <div class="btn-action" onclick="actionMeditate()"><i class="fas fa-yin-yang btn-icon"></i><span class="btn-label">静心修道</span></div>
+      <div class="btn-action" onclick="actionWander()"><i class="fas fa-map-marked-alt btn-icon"></i><span class="btn-label">外出游历</span></div>
+      <div class="btn-action" onclick="openNPCList()"><i class="fas fa-user-friends btn-icon"></i><span class="btn-label">故人录</span></div>
+      <div class="btn-action" onclick="openInventory()"><i class="fas fa-box-open btn-icon"></i><span class="btn-label">信物背包</span></div>
+    </div>
+  </div>
+
+  <div id="start-screen">
+    <h1 class="font-art text-7xl md:text-9xl text-[#8f3a3a] mb-10">入世书</h1>
+    <p class="text-base md:text-2xl text-gray-600 mb-12 leading-loose font-serif max-w-4xl px-8">
+      玉兰花开四载，同窗缘尽今朝。<br>
+      有人问道成神，有人执念堕魔。<br>
+      二十年期满，师尊命你入世炼心。
+    </p>
+    <input type="text" id="name-input" class="bg-transparent border-b-3 border-[#2b2b2b] text-center text-4xl py-3 mb-12 w-80 font-art focus:outline-none" placeholder="请赐道号" value="云无心">
+    <button onclick="startGame()" class="px-16 py-5 bg-[#2b2b2b] text-[#f2eadd] font-bold text-2xl rounded-xl shadow-2xl active:scale-95 transition cursor-pointer hover:bg-[#8f3a3a]">开启往事</button>
+  </div>
+
+  <div id="intro-modal" class="modal">
+    <div class="modal-content" style="padding: 40px;">
+      <h2 class="font-art text-4xl text-center mb-8">入世抉择</h2>
+      <div class="grid grid-cols-2 gap-8">
+        <button onclick="enterWorld('male')" class="p-8 border-3 border-[#3a5a8f] text-[#3a5a8f] rounded-xl font-bold text-2xl hover:bg-blue-50">女扮男装</button>
+        <button onclick="enterWorld('female')" class="p-8 border-3 border-[#8f3a3a] text-[#8f3a3a] rounded-xl font-bold text-2xl hover:bg-red-50">恢复女装</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="list-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header"><span id="list-title" class="modal-title">标题</span><button onclick="closeModal('list-modal')" class="text-4xl text-gray-500 hover:text-black">&times;</button></div>
+      <div id="list-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="interact-modal" class="modal">
+    <div class="modal-content" style="max-width: 450px;">
+      <div class="modal-header"><span class="modal-title">互动</span><button onclick="closeModal('interact-modal')" class="text-4xl">&times;</button></div>
+      <div id="interact-body" class="modal-body space-y-5"></div>
+    </div>
+  </div>
+
+  <div id="ending-screen" class="modal" style="background: #050505; color: #eee;">
+    <div class="p-10 text-center max-w-3xl overflow-y-auto">
+      <h1 id="end-title" class="font-art text-7xl text-[#b8860b] mb-6"></h1>
+
+      <div class="flex flex-wrap justify-center gap-3 mb-8">
+        <span class="chip"><i class="fa-solid fa-user"></i><span id="end-chip-name">云无心</span></span>
+        <span class="chip"><i class="fa-solid fa-hourglass-half"></i><span id="end-chip-year">20 年</span></span>
+        <span class="chip"><i class="fa-solid fa-heart"></i><span id="end-chip-max">羁绊最高 0</span></span>
+      </div>
+
+      <div id="end-text" class="text-xl leading-loose mb-6"></div>
+      <div id="end-reason" class="reason-box"></div>
+
+      <div class="flex flex-wrap justify-center gap-6 mt-10">
+        <button onclick="location.reload()" class="border-2 border-white px-10 py-3 rounded-lg text-xl hover:bg-white hover:text-black transition">再入轮回</button>
+        <button onclick="generateCard()" class="bg-[#3a5a8f] text-white px-10 py-3 rounded-lg text-xl hover:bg-blue-800 shadow-lg"><i class="fas fa-image mr-2"></i>生成分享卡片</button>
+        <button onclick="generateScroll('life')" class="bg-[#8f3a3a] text-white px-10 py-3 rounded-lg text-xl hover:bg-red-800 shadow-lg"><i class="fas fa-scroll mr-2"></i>生成结局长卷</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="scroll-modal" class="modal" style="z-index: 300;">
+    <div class="flex flex-col items-center w-full px-4">
+      <div id="canvas-container" class="shadow-2xl mb-4 bg-white p-3 rounded max-w-full"></div>
+
+      <div class="flex flex-wrap gap-3 justify-center mb-3">
+        <button id="share-btn" onclick="shareLastImage()" class="bg-white text-black px-8 py-2 rounded-full font-bold text-lg hidden"><i class="fa-solid fa-share-nodes mr-2"></i>一键分享</button>
+        <button onclick="closeModal('scroll-modal')" class="bg-white text-black px-10 py-2 rounded-full font-bold text-lg">关闭</button>
+      </div>
+
+      <p class="text-white text-sm md:text-lg mb-6 bg-black/50 px-4 py-1 rounded">长按图片保存。若支持分享，将出现“一键分享”。</p>
+    </div>
+  </div>
+
+</div>
+
+<div id="floater-layer"></div>
+
+<script>
+  // ========= 全局静态数据 =========
+  const Sects = {
+    hanShuang: { name: "寒霜门", color: "#3a5a8f", trait: "清冷", desc: "讲究不动声色。" },
+    heHuan: { name: "合欢宗", color: "#8f3a3a", trait: "风流", desc: "不问过去，活在当下。" },
+    queJian: { name: "阙剑宗", color: "#555", trait: "锋利", desc: "剑修一诺千金。" },
+    lingShou: { name: "灵兽山", color: "#4a6c42", trait: "野性", desc: "万物同修。" },
+    ciDeng: { name: "慈灯寺", color: "#b8860b", trait: "超然", desc: "慈悲藏锋。" },
+    fanRen: { name: "凡尘", color: "#888", trait: "市井", desc: "芸芸众生。" }
+  };
+
+  const Locations = [
+    { id: 'xuejie', name: '雪阶', pool: [
+      "{npc}为你拂去肩头落雪，指尖微凉，却不敢停太久。",
+      "{npc}递来一个暖手炉：烫得人心一跳，偏又装作随意。",
+      "大雪中你与{npc}共撑一伞，伞沿滴水，像说不出口的话。",
+      "{npc}走在你半步之后，脚印谨慎得像怕惊动你的道心。",
+      "你抬眼时，{npc}恰好移开视线，仿佛方才并未偷看。"
+    ], dq: 4, cy: -1, sw: 0 },
+
+    { id: 'taolin', name: '桃林', pool: [
+      "{npc}为你摘下发间桃花，轻得像怕碰碎一场梦。",
+      "{npc}醉酒后靠在你肩头，又很快坐直：像犯了规矩。",
+      "{npc}折下一枝桃花赠你：花香太近，便显得你太远。",
+      "桃雨纷纷，{npc}说不清是赏花还是躲你。",
+      "你听见{npc}叹息一声，却装作是风。"
+    ], dq: -6, cy: 10, sw: 0 },
+
+    { id: 'wulin', name: '武林大会', pool: [
+      "{npc}为你挡下暗器，袖口却只抖了抖：像不愿你欠他。",
+      "{npc}夺魁后看向台下的你，那一眼，像把你写进江湖。",
+      "{npc}当众说：谁敢欺你，先过我这一关——语气冷，手却热。",
+      "人声鼎沸里，{npc}用身体替你隔开拥挤：像护住一寸清净。",
+      "{npc}轻轻问你：怕不怕？你说不怕，他才敢松一口气。"
+    ], dq: -4, cy: 5, sw: 15 },
+
+    { id: 'haishi', name: '海市', pool: [
+      "{npc}在摊位前为你买下发簪：不贵，却像一件心事。",
+      "嘈杂中{npc}紧握你的手，片刻后又松开：像怕你误会。",
+      "{npc}替你挡开推搡的人潮，低声道：别走丢。",
+      "你停在一盏花灯前，{npc}也停：像在等你先开口。",
+      "{npc}把银钱塞回你袖中：你若不欠我，就别走那么快。"
+    ], dq: -2, cy: 4, sw: 5 }
+  ];
+
+  const CoreNPCs = [
+    { id: 'jiang', name: '江屈骞', gender: '男', sect: '合欢宗', title: '昔日学霸', desc: '眼神总是疲惫，曾在黄、钟之间徘徊，最终竟与田丽媛在一起。', keepsake: { name: "半旧狼毫", ownerId: 'jiang', desc: "刻着‘天道酬勤’。" }, chats: [
+      "“我不是不认真……我只是每次认真，都会选错。”",
+      "“我说把她当朋友，你信吗？我自己都快不信了。”",
+      "“你这样抽身事外的人，看人更清楚吧？”",
+      "“我想回到学堂那几年，哪怕功课再重，也比现在简单。”",
+      "“你不说话的时候，我会以为你已经走远了。”"
+    ] },
+
+    { id: 'lin', name: '林宇轩', gender: '男', sect: '合欢宗', title: '清冷剑修', desc: '天资卓绝。因求爱被拒而生魔障，理想型是廖欣梅。', keepsake: { name: "染血剑穗", ownerId: 'lin', desc: "第一次练剑受伤时染红的。" }, chats: [
+      "“剑道无情……可我偏偏记得她说‘不’的神情。”",
+      "“我不是冷。我只是把热藏得太深，连自己都找不到。”",
+      "“廖欣梅那样的安静，像雪。雪不会问你对错。”",
+      "“别盯着我看。你看久了，我会以为你想拯救我。”",
+      "“昆仑的雪很大，埋得住过去，却埋不住梦。”"
+    ] },
+
+    { id: 'huang', name: '黄熙雅', gender: '女', sect: '合欢宗', title: '清醒师姐', desc: '练剑至出血。讨厌恋爱脑，极厌田丽媛，曾被江喜欢。', keepsake: { name: "半盒胭脂", ownerId: 'huang', desc: "她说这颜色最衬你。" }, chats: [
+      "“别把心交出去。人最擅长的，就是把别人当台阶。”",
+      "“你若敢恋爱脑，我就用剑背敲醒你。”",
+      "“田丽媛那样的人，靠的是运气，不是担当。”",
+      "“你看着软，其实最硬。别轻易弯。”",
+      "“有些话不必说出口——说出来，反而廉价。”"
+    ] },
+
+    { id: 'tian', name: '田丽媛', gender: '女', sect: '合欢宗', title: '多情少女', desc: '在爱恨里反复横跳。去了蓬莱，最终与江在一起。', keepsake: { name: "绣坏荷包", ownerId: 'tian', desc: "绣坏了的残次品。" }, chats: [
+      "“我不是善变，我只是怕一个人待着。”",
+      "“林宇轩太冷了……我靠近就像被雪割伤。”",
+      "“江屈骞烦是烦，可他不会丢下我。”",
+      "“你会不会也觉得我很可笑？可笑的人也想被爱。”",
+      "“我每次做决定，都像把自己推进水里。”"
+    ] },
+
+    { id: 'zhong', name: '钟馥蔓', gender: '女', sect: '合欢宗', title: '骄傲红玫', desc: '爱得执着。因江喜欢黄而分手，极度讨厌田丽媛。', keepsake: { name: "断弦古琴", ownerId: 'zhong', desc: "记录着一段决裂。" }, chats: [
+      "“我眼里不揉沙子。你若动摇，我就走。”",
+      "“你以为我狠？不，我只是怕自己输得难看。”",
+      "“田丽媛那种人，靠哭就能过关，我偏不让她如意。”",
+      "“碎了就碎了。我宁愿碎得响，也不愿补得委屈。”",
+      "“别劝我放下。你没试过把尊严抱在怀里过夜。”"
+    ] },
+
+    { id: 'liao', name: '廖欣梅', gender: '女', sect: '灵兽山', title: '社恐同窗', desc: '话少。林宇轩的理想型，身边常有魏强。', keepsake: { name: "干枯桂花", ownerId: 'liao', desc: "旧时光的味道。" }, chats: [
+      "“……给你，栗子。热的。”",
+      "“……别看我。我会忘词。”",
+      "“……魏强说，你是好人。”",
+      "“……我也不知道为什么会信你。”",
+      "“……想回家。可又怕回去更冷。”"
+    ] },
+
+    { id: 'dog', name: '魏强', gender: '男', sect: '灵兽山', title: '忠犬边牧', desc: '灵兽山边牧化形，廖欣梅的伴侣，极致忠诚。', chats: [
+      "“只要欣梅开心，哪怕她生气，我也觉得是我不够好。”",
+      "“汪！你要是欺负欣梅，我就……我就一直盯着你。”",
+      "“她不说话的时候，我就守着。守着也算陪。”",
+      "“人心难懂，狗心简单：你别让她哭。”",
+      "“魏强永远在——这句话我说了就算数。”"
+    ] },
+
+    { id: 'monk', name: '无戒', gender: '男', sect: '慈灯寺', title: '破戒僧', desc: '酒肉穿肠过。', chats: [
+      "“佛祖在心中。施主，借贫僧一盏酒？”",
+      "“红尘万丈，贫僧也想走一遭——走到你身边。”",
+      "“戒是给俗人看的。你若不俗，就不必怕。”",
+      "“你越克制，越像在跟自己较劲。”",
+      "“施主的眼神……像风，明明不留人，却又招人追。”"
+    ] }
+  ];
+
+  // 彩蛋：顾清（保证早遇）
+  const SpecialNPCs = [
+    { id: 'gu', name: '顾清', gender: '男', sect: '寒霜门', title: '失忆故人', desc: '大战中失踪，眼神空洞。', unlocked: false, type: 'memory', chats: [
+      "“我总觉得……我以前不是这样的。”",
+      "“名字只是代号。可有人喊我的时候，我会心口发疼。”",
+      "“我见过很长的雪夜……雪里有人在等我。”",
+      "“你别对我太好。我怕我还不起。”"
+    ] }
+  ];
+
+  // 世仇：早期必遇
+  const FeudNPC = {
+    id: 'feud',
+    name: '晏无妄',
+    gender: '男',
+    sect: '阙剑宗',
+    title: '世仇冤家',
+    desc: '名字像刀，眼神带霜。你们的旧怨，连旁人都不敢多问。',
+    type: 'feud',
+    unlocked: false,
+    chats: [
+      "“站远点。我不习惯有人靠近。”",
+      "“你还敢出现？胆子不小。”",
+      "“你装得清白，可你每一步都踩在我旧伤上。”",
+      "“别用你那副‘看客’的眼神看我。”",
+      "“你若要和我说话，先学会不退。”"
+    ]
+  };
+
+  // ========= 运行状态 =========
+  const Game = {
+    name: "云无心",
+    year: 1,
+    maxYear: 20,
+    dq: 100,
+    cy: 0,
+    sw: 0,
+    identity: 'male',
+    relationships: {}, // npcId -> number
+    inventory: [],
+    npcs: [],
+    flags: {
+      wanderCount: 0,
+      metGu: false,
+      metFeud: false,
+      guMemory: 0
+    },
+    lastPick: {},       // key -> last string (防连续重复)
+    timeline: [],       // 用于长卷
+    finalTitle: "",
+    finalDesc: "",
+    finalReason: "",
+    lastGeneratedDataUrl: null
+  };
+
+  const AudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function initAudio() { if (AudioCtx.state === 'suspended') AudioCtx.resume(); }
+
+  function playSound(type) {
+    initAudio();
+    const t = AudioCtx.currentTime;
+    const o = AudioCtx.createOscillator();
+    const g = AudioCtx.createGain();
+    o.connect(g); g.connect(AudioCtx.destination);
+
+    if (type === 'click') {
+      o.type = 'sine'; o.frequency.setValueAtTime(600, t);
+      g.gain.setValueAtTime(0.1, t);
+      g.gain.linearRampToValueAtTime(0, t + 0.1);
+      o.start(t); o.stop(t + 0.1);
+    } else if (type === 'guzheng') {
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(200 + Math.random() * 300, t);
+      g.gain.linearRampToValueAtTime(0.15, t + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 2.5);
+      o.start(t); o.stop(t + 2.5);
+    } else if (type === 'heartbeat') {
+      o.type = 'sine'; o.frequency.setValueAtTime(60, t);
+      g.gain.setValueAtTime(0.45, t);
+      o.start(t); o.stop(t + 0.2);
+    } else if (type === 'bad') {
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(110, t);
+      g.gain.linearRampToValueAtTime(0, t + 0.6);
+      o.start(t); o.stop(t + 0.6);
+    }
+  }
+
+  // ========= 文本抽取：非重复随机 =========
+  function pickLine(key, pool) {
+    if (!pool || pool.length === 0) return "";
+    if (pool.length === 1) return pool[0];
+    let candidate = "";
+    const last = Game.lastPick[key];
+    let tries = 0;
+    do {
+      candidate = pool[Math.floor(Math.random() * pool.length)];
+      tries++;
+      if (tries > 20) break; // 防极端情况
+    } while (candidate === last);
+    Game.lastPick[key] = candidate;
+    return candidate;
+  }
+
+  function moodTag() {
+    // 用道心/羁绊做“语气微调”
+    if (Game.dq >= 150) return "cold";
+    if (Game.cy >= 80) return "soft";
+    if (Game.cy >= 40) return "warm";
+    return "plain";
+  }
+
+  const YouChatIntro = {
+    cold: [
+      "你与{npc}并肩走了三步，便停住：你怕多一步，心就乱。",
+      "你只问了几句无关紧要的话，像把情绪都锁进袖中。",
+      "你看着{npc}的眼睛，却像隔着一层薄冰。",
+      "你开口前先沉默，沉默像一道规矩。"
+    ],
+    warm: [
+      "你与{npc}坐在檐下听雨，话题绕来绕去，却总绕到心上。",
+      "你替{npc}理了理衣袖的褶，像不经意。",
+      "你说起旧事，{npc}笑了一下，你也跟着软了。",
+      "你们说着说着，就把夜色说深了。"
+    ],
+    soft: [
+      "你与{npc}隔着一盏灯说话，光晕像把两个人轻轻罩住。",
+      "你听{npc}说到一半，忽然觉得：原来人也可以这样被理解。",
+      "你把语气放轻，像怕惊动对方藏起来的脆弱。",
+      "你没说安慰，却把手放在桌边，让对方自己靠近。"
+    ],
+    plain: [
+      "你与{npc}随口聊了几句，像把日子轻轻翻页。",
+      "你问{npc}近况，{npc}答得含糊，却并不敷衍。",
+      "你们交换了一点消息，像交换一枚小小的平安符。",
+      "你把目光收回来，却还是记住了对方的停顿。"
+    ]
+  };
+
+  // ========= 逻辑函数 =========
+  function startGame() {
+    initAudio();
+    const input = document.getElementById('name-input');
+    const name = input.value.trim();
+    if (!name) { input.placeholder = "请输入道号！"; return; }
+
+    Game.name = name;
+    Game.npcs = JSON.parse(JSON.stringify(CoreNPCs));
+    Game.npcs.push(JSON.parse(JSON.stringify(FeudNPC)));
+    Game.npcs.push(...JSON.parse(JSON.stringify(SpecialNPCs)));
+
+    // 初始关系表
+    Game.npcs.forEach(n => { Game.relationships[n.id] = Game.relationships[n.id] ?? 0; });
+
+    // 初始背包：所有有 keepsake 的 NPC 的信物
+    Game.inventory = Game.npcs.filter(n => n.keepsake).map(n => JSON.parse(JSON.stringify(n.keepsake)));
+
+    document.getElementById('start-screen').style.display = 'none';
+    openModal('intro-modal');
+  }
+
+  function enterWorld(type) {
+    Game.identity = type;
+    const nameEl = document.getElementById('player-name-display');
+    if (nameEl) nameEl.innerText = Game.name;
+    closeModal('intro-modal');
+
+    addLog("system", "入世第一年。师尊将你推下雪山：“入红尘而不染，方为真功。”");
+    updateUI();
+  }
+
+  function updateUI() {
+    const yearEl = document.getElementById('year-disp');
+    const dqEl = document.getElementById('val-dq');
+    const cyEl = document.getElementById('val-cy');
+    const swEl = document.getElementById('val-sw');
+    const idEl = document.getElementById('identity-disp');
+
+    if (yearEl) yearEl.innerText = Math.floor(Game.year);
+    if (dqEl) dqEl.innerText = Math.floor(Game.dq);
+    if (cyEl) cyEl.innerText = Math.floor(Game.cy);
+    if (swEl) swEl.innerText = Math.floor(Game.sw);
+
+    const barDq = document.getElementById('bar-dq');
+    const barCy = document.getElementById('bar-cy');
+    const barSw = document.getElementById('bar-sw');
+
+    if (barDq) barDq.style.width = (Game.dq / 2) + '%';
+    if (barCy) barCy.style.width = Math.min(100, Game.cy) + '%';
+    if (barSw) barSw.style.width = Math.min(100, Game.sw) + '%';
+
+    if (idEl) idEl.innerText = Game.identity === 'male' ? '男装' : '女装';
+
+    checkEndings();
+  }
+
+  function advanceTime(a) {
+    const old = Math.floor(Game.year);
+    Game.year += a;
+    const now = Math.floor(Game.year);
+    if (now > old) {
+      const lines = [
+        `【岁除】寒暑更替，第 ${old} 年已过。距离离去还有 ${Math.max(0, Game.maxYear - now)} 年。`,
+        `【岁除】又一年风雪落尽。你把心事折成更小的角。`,
+        `【岁除】年轮添一圈，你却更像一个旁观者。`
+      ];
+      addLog('system', pickLine('year_pass', lines));
+    }
+    updateUI();
+  }
+
+  function updateStats(dq, cy, sw) {
+    Game.dq = Math.max(0, Math.min(200, Game.dq + dq));
+    Game.cy += cy;
+    Game.sw += sw;
+
+    if (dq !== 0) showFloater(`${dq > 0 ? '+' : ''}${dq}`, dq > 0 ? 'blue' : 'red');
+    if (cy !== 0) showFloater(`${cy > 0 ? '+' : ''}${cy}`, cy > 0 ? 'red' : 'gold');
+  }
+
+  function actionMeditate() {
+    playSound('guzheng');
+    updateStats(10, 0, 0);
+    advanceTime(0.2);
+    const lines = [
+      "你在竹林深处静坐，呼吸与风齐，道心略亮一分。",
+      "你把杂念一点点掐灭，像把灯芯拨正。",
+      "你念师尊旧训：不动声色。可心还是会动。"
+    ];
+    addLog('you', pickLine('meditate', lines));
+  }
+
+  function actionWander() {
+    Game.flags.wanderCount += 1;
+    let h = `<div class="grid grid-cols-2 gap-4">`;
+    Locations.forEach(l => { h += `<div onclick="visitLocation('${l.id}')" class="list-item"><b>${l.name}</b></div>`; });
+    h += `</div>`;
+    showListModal("游历四方", h);
+  }
+
+  function visitLocation(id) {
+    closeModal('list-modal');
+    playSound('guzheng');
+    const l = Locations.find(x => x.id === id);
+    if (!l) return;
+
+    updateStats(l.dq, l.cy, l.sw);
+    advanceTime(0.2);
+    addLog('you', `你漫步到了【${l.name}】。`);
+    triggerEncounter(l);
+  }
+
+  function mustMeetSpecialsEarly() {
+    // 保证早遇：前两次游历中，至少遇到顾清和世仇各一次（顺序随机）
+    const gu = Game.npcs.find(n => n.id === 'gu');
+    const feud = Game.npcs.find(n => n.id === 'feud');
+
+    const needGu = gu && !Game.flags.metGu;
+    const needFeud = feud && !Game.flags.metFeud;
+
+    if (Game.flags.wanderCount <= 2 && (needGu || needFeud)) {
+      // 随机决定先出哪个（若两者都缺）
+      if (needGu && needFeud) return Math.random() < 0.5 ? 'gu' : 'feud';
+      return needGu ? 'gu' : 'feud';
+    }
+    return null;
+  }
+
+  function triggerEncounter(loc) {
+    if (checkCoreStory()) return;
+
+    const force = mustMeetSpecialsEarly();
+    if (force === 'gu') return encounterGu();
+    if (force === 'feud') return encounterFeud(loc);
+
+    const roll = Math.random();
+
+    // 常规偶遇池：只包含已解锁的
+    const unlocked = Game.npcs.filter(n => n.unlocked !== false);
+    if (roll > 0.35) {
+      const npc = unlocked[Math.floor(Math.random() * unlocked.length)];
+      const msg = pickLine(`loc_${loc.id}`, loc.pool).replace('{npc}', formatName(npc));
+      addLog(npc.type === 'feud' ? 'feud' : 'event', `【偶遇】${msg}`);
+    } else if (roll > 0.2) {
+      // 偶尔触发顾清/世仇（若还没遇到）
+      const gu = Game.npcs.find(n => n.id === 'gu');
+      const feud = Game.npcs.find(n => n.id === 'feud');
+      if (gu && !Game.flags.metGu) return encounterGu();
+      if (feud && !Game.flags.metFeud) return encounterFeud(loc);
+      addLog('event', pickLine('empty_enc', ["此处红尘万丈，却无故友之音。", "风过回廊，只听见自己的脚步声。", "你等了一会儿，等到的只是落叶。"]));
+    } else {
+      addLog('event', pickLine('empty_enc2', ["你绕了半日，像绕过一段命数。", "人潮散去，你仍是你。", "你看见许多背影，却没有一个回头。"]));
+    }
+  }
+
+  function encounterGu() {
+    const gu = Game.npcs.find(n => n.id === 'gu');
+    if (!gu) return;
+
+    gu.unlocked = true;
+    Game.flags.metGu = true;
+    Game.relationships['gu'] = Game.relationships['gu'] ?? 0;
+
+    const lines = [
+      `【奇遇】你在雪影里看见一个眼神空洞的剑修。他不认得你，却让你一眼认出：那是当年失踪的同窗顾清。`,
+      `【奇遇】你听见有人唤“顾清”。那人抬头，目光穿过你，像穿过旧年的火光。`,
+      `【奇遇】你与那剑修擦肩而过，他的步伐与你记忆里一模一样。你几乎要喊出他的名字。`
+    ];
+    addLog('event', pickLine('gu_first', lines));
+    addLog('system', "【故人录更新】顾清已收入“故人录”，支线“找回记忆”开启。");
+  }
+
+  function encounterFeud(loc) {
+    const feud = Game.npcs.find(n => n.id === 'feud');
+    if (!feud) return;
+
+    feud.unlocked = true;
+    Game.flags.metFeud = true;
+    Game.relationships['feud'] = Game.relationships['feud'] ?? -50;
+    if (Game.relationships['feud'] > -50) Game.relationships['feud'] = -50;
+
+    const lines = [
+      `【杀气】你刚踏入【${loc.name}】，便被一道冷目钉住。<span class="feud-name" onclick="openInteract('feud')">${feud.name}</span>站在不远处，像一段旧怨复活。`,
+      `【杀气】风里有铁锈味。<span class="feud-name" onclick="openInteract('feud')">${feud.name}</span>开口第一句便是：“你还敢来？”`,
+      `【杀气】你听见剑鞘轻响。<span class="feud-name" onclick="openInteract('feud')">${feud.name}</span>看你一眼，像把你从头到尾判了一遍。`
+    ];
+    addLog('feud', pickLine('feud_first', lines));
+    addLog('system', "【机制开启】世仇初始羁绊 -50。想把它刷正，需特殊手段“破冰”。");
+  }
+
+  function openNPCList() {
+    let h = "";
+    Game.npcs.forEach(n => {
+      if (n.unlocked === false) return;
+      const aff = Game.relationships[n.id] ?? 0;
+      const isFeud = n.type === 'feud';
+      const nameHTML = isFeud ? `<span class="feud-name">${n.name}</span>` : n.name;
+      h += `<div onclick="openInteract('${n.id}')" class="list-item">
+        <span>${nameHTML} <small class='text-gray-400'>${n.title}</small></span>
+        <b class="${isFeud ? 'text-[#c0392b]' : ''}">羁绊: ${Math.floor(aff)}</b>
+      </div>`;
+    });
+    showListModal("故人录", h);
+  }
+
+  function openInteract(id) {
+    closeModal('list-modal');
+    const n = Game.npcs.find(x => x.id === id);
+    if (!n) return;
+
+    const aff = Game.relationships[id] ?? 0;
+    const sect = Sects[Object.keys(Sects).find(k => Sects[k].name === n.sect) || 'heHuan'];
+
+    let b = "";
+    b += `<div class="text-sm text-gray-500 mb-4 leading-relaxed">${n.desc || ''}</div>`;
+
+    // 基础
+    b += `<button onclick="doChat('${id}')" class="w-full p-4 border rounded-xl text-left mb-3 hover:bg-gray-50">💬 叙旧闲聊 <span class="text-gray-500 text-sm">(通常羁绊变化)</span></button>`;
+    b += `<button onclick="openGiftSelect('${id}')" class="w-full p-4 border-2 border-[#b8860b] text-[#b8860b] rounded-xl text-left hover:bg-yellow-50 mb-3">🎁 赠送信物 <span class="text-gray-500 text-sm">(可致命)</span></button>`;
+
+    // 顾清专属：找回记忆
+    if (n.type === 'memory') {
+      b += `<button onclick="doGuMemory()" class="w-full p-4 border-2 border-[#3a5a8f] text-[#3a5a8f] rounded-xl text-left hover:bg-blue-50 mb-3">🕯️ 找回记忆 <span class="text-gray-500 text-sm">(支线)</span></button>`;
+    }
+
+    // 世仇专属
+    if (n.type === 'feud') {
+      b += `<button onclick="doFeudTaunt()" class="w-full p-4 border-2 border-[#c0392b] text-[#c0392b] rounded-xl text-left hover:bg-red-50 mb-3">⚔️ 挑衅 <span class="text-gray-500 text-sm">(风险极高)</span></button>`;
+      b += `<button onclick="doFeudIcebreak()" class="w-full p-4 border rounded-xl text-left hover:bg-gray-50 mb-3">🧊 破冰 <span class="text-gray-500 text-sm">(救命/让步/强行送礼式)</span></button>`;
+      b += `<button onclick="doFeudEdgeKiss()" class="w-full p-4 border rounded-xl text-left hover:bg-gray-50 mb-3">🫧 越界一吻 <span class="text-gray-500 text-sm">(需羁绊≥80 且对方不避)</span></button>`;
+    }
+
+    document.getElementById('interact-body').innerHTML =
+      `<div class="text-center font-bold text-2xl mb-2">${n.type==='feud'? `<span class="feud-name">${n.name}</span>`: n.name}</div>
+       <div class="text-center text-xs text-gray-500 mb-6">${n.sect || ''} · 当前羁绊 ${Math.floor(aff)}</div>
+       ${b}`;
+
+    openModal('interact-modal');
+  }
+
+  function doChat(id) {
+    closeModal('interact-modal');
+    const n = Game.npcs.find(x => x.id === id);
+    if (!n) return;
+
+    advanceTime(0.1);
+
+    const tag = moodTag();
+    const intro = pickLine(`you_chat_${tag}`, YouChatIntro[tag]).replace('{npc}', (n.type==='feud'? `<span class="feud-name">${n.name}</span>` : n.name));
+    addLog('you', intro);
+
+    // 世仇：普通闲聊可能被羞辱/拔剑（不写暴力细节）
+    if (n.type === 'feud') {
+      const roll = Math.random();
+      if (roll < 0.6) {
+        const lines = [
+          `${n.name}冷笑：“你来得真勤。是想讨打，还是想讨我一句好话？”`,
+          `${n.name}拔出半寸剑锋又收回：“别试探我底线。”`,
+          `${n.name}淡淡道：“你说的话，我一个字都不信。”`
+        ];
+        addLog('feud', `【回击】${pickLine('feud_chat', lines)}`);
+        Game.relationships[id] = (Game.relationships[id] ?? -50) - 5;
+        updateStats(0, -1, 0);
+        updateUI();
+        return;
+      } else {
+        const msg = pickLine(`chat_${id}`, n.chats);
+        addLog('feud', `${n.name}：${msg}`);
+        Game.relationships[id] = (Game.relationships[id] ?? -50) + 8;
+        updateStats(0, +2, 0);
+        updateUI();
+        return;
+      }
+    }
+
+    const msg = pickLine(`chat_${id}`, n.chats);
+    addLog('event', `${n.name}：${msg}`);
+
+    Game.relationships[id] = (Game.relationships[id] ?? 0) + 10;
+    updateStats(0, +2, 0);
+    updateUI();
+  }
+
+  // ========= 顾清记忆支线 =========
+  function doGuMemory() {
+    closeModal('interact-modal');
+    const gu = Game.npcs.find(n => n.id === 'gu');
+    if (!gu || gu.unlocked === false) return;
+
+    advanceTime(0.15);
+    Game.flags.guMemory = (Game.flags.guMemory ?? 0) + 1;
+    const step = Game.flags.guMemory;
+
+    const scenes = [
+      "你递出一枚旧物的影子：不是实物，是你记得他曾握过的温度。顾清的睫毛微颤，像被旧年的火星烫到。",
+      "你讲起学堂后那棵老树。顾清沉默很久，说：“我好像……在树下等过谁。”",
+      "你问他那场大战。他手指无意识地摩挲剑柄，低声道：“有人推我一把。也有人……喊我回头。”",
+      "你把你的名字说得很轻。顾清忽然抬眼，像听见一条通往生的路。",
+      "他终于说：“我想起来了一点。不是全都想起……但我知道，我不该忘了你。”"
+    ];
+
+    addLog('you', "你不急着逼问，只把线索一寸寸递过去。");
+    addLog('moment', `【找回记忆】${pickLine(`gu_mem_${step}`, scenes.slice(0, Math.min(step, scenes.length)))}`);
+
+    // 记忆推进带来羁绊与道心变化
+    Game.relationships['gu'] = (Game.relationships['gu'] ?? 0) + 12;
+    updateStats(-2, +6, +1);
+
+    if (step === 3) {
+      addLog('system', "【支线提示】记忆已回暖。若你继续靠近，道心会更难稳。");
+    }
+    updateUI();
+  }
+
+  // ========= 世仇互动 =========
+  function doFeudTaunt() {
+    closeModal('interact-modal');
+    const id = 'feud';
+    const aff = Game.relationships[id] ?? -50;
+    advanceTime(0.12);
+
+    const lines = [
+      "你抬起下巴：“你就这点杀气？”话出口你才发现，心跳比语气更诚实。",
+      "你淡淡道：“你若想恨，就恨得干脆。”——像在逼他把你记牢。",
+      "你轻笑：“阙剑宗的剑，原来也只会吓唬人。”"
+    ];
+    addLog('you', `你选择挑衅。${pickLine('feud_taunt_you', lines)}`);
+
+    // 风险：可能降羁绊，也可能“爽到”并加速相爱相杀
+    const roll = Math.random();
+    if (roll < 0.55) {
+      addLog('feud', `【拔剑】晏无妄靠近半步，声音压得很低：“再说一遍。”你忽然意识到，他真的会记你一辈子。`);
+      Game.relationships[id] = aff - 12;
+      updateStats(+1, -2, 0);
+    } else {
+      addLog('feud', `【回敬】晏无妄笑了一下：“终于不装了？”——那笑意很短，却像火星。`);
+      Game.relationships[id] = aff + 15;
+      updateStats(-2, +3, +1);
+    }
+    updateUI();
+  }
+
+  function doFeudIcebreak() {
+    closeModal('interact-modal');
+    const id = 'feud';
+    const aff = Game.relationships[id] ?? -50;
+    advanceTime(0.18);
+
+    // 三种方式：救命(消耗声望)、让步(消耗道心)、强行送礼(用信物送他——危险！)
+    const options = [
+      { key: 'save', text: "你替他挡下流言与围观，把他从尴尬里拉出来（消耗声望 8）", ok: Game.sw >= 8 },
+      { key: 'yield', text: "你先认输一步：不解释、不辩白（道心 -4，羁绊 +）", ok: Game.dq >= 4 },
+      { key: 'gift', text: "你强行塞给他一件信物（⚠️ 若信物原主不是他，会触发囚禁结局）", ok: Game.inventory.length > 0 }
+    ];
+
+    let h = `<div class="space-y-3">`;
+    options.forEach(o => {
+      h += `<div onclick="doFeudIcebreakChoice('${o.key}')" class="p-4 border rounded-xl cursor-pointer bg-white hover:border-[#8f3a3a]">
+        <b>${o.ok ? '可选' : '条件不足'}</b><br><span class="text-sm text-gray-600">${o.text}</span>
+      </div>`;
+    });
+    h += `</div>`;
+    showListModal("世仇破冰", h);
+  }
+
+  function doFeudIcebreakChoice(key) {
+    closeModal('list-modal');
+    const id = 'feud';
+    const aff = Game.relationships[id] ?? -50;
+
+    if (key === 'save') {
+      if (Game.sw < 8) { addLog('system', "声望不足，你压不住场面。"); return; }
+      Game.sw -= 8;
+      addLog('you', "你站到他身侧，替他挡住那些眼神与闲话。你不解释，只让人群退开。");
+      addLog('feud', "晏无妄沉默很久，低声道：“……多管闲事。”可他没有走。");
+      Game.relationships[id] = aff + 22;
+      updateStats(-1, +5, 0);
+    } else if (key === 'yield') {
+      if (Game.dq < 4) { addLog('system', "道心已不稳，你连让步都像在求救。"); return; }
+      addLog('you', "你先退一步：不是害怕，是给彼此一个台阶。");
+      addLog('feud', "晏无妄的手指松了松，像终于愿意承认——你不是来讨好他的。");
+      Game.relationships[id] = aff + 18;
+      updateStats(-4, +6, 0);
+    } else if (key === 'gift') {
+      // 直接打开送礼选择（送给世仇）
+      openGiftSelect('feud');
+      return;
+    }
+    updateUI();
+  }
+
+  function doFeudEdgeKiss() {
+    closeModal('interact-modal');
+    const id = 'feud';
+    const aff = Game.relationships[id] ?? -50;
+
+    advanceTime(0.12);
+
+    if (aff < 80) {
+      addLog('you', "你靠近了一点，又停住。你知道这一步若跨出去，会惹出更大的因果。");
+      addLog('feud', "晏无妄冷声道：“你想干什么？”——你忽然觉得自己更像被看穿的那一个。");
+      Game.relationships[id] = aff - 8;
+      updateStats(+1, -1, 0);
+      updateUI();
+      return;
+    }
+
+    // “对方不避开”判定：用随机 + 当前状态微调
+    const base = 0.55;
+    const bonus = Math.min(0.25, (aff - 80) / 200);
+    const chance = base + bonus - (Game.dq >= 150 ? 0.15 : 0); // 道心太高更克制
+    const ok = Math.random() < chance;
+
+    addLog('you', "你停在他唇边一寸，没用力，也不抢。你在等他躲开——或不躲。");
+
+    if (!ok) {
+      addLog('feud', "晏无妄侧过脸，声音很冷：“别拿这种把戏试我。”可他的耳尖红得极轻。");
+      Game.relationships[id] = aff + 6; // 被刺激，反而记住你
+      updateStats(+1, +1, 0);
+    } else {
+      playSound('heartbeat');
+      addLog('moment', "【相爱相杀】他没有躲。那一刻你才明白：有些恨，是用来靠近的。");
+      Game.relationships[id] = aff + 20;
+      updateStats(-6, +10, +2);
+    }
+    updateUI();
+  }
+
+  // ========= 赠礼与致命信物 =========
+  function openGiftSelect(id) {
+    let h = "";
+    if (Game.inventory.length === 0) h = "<p class='text-center text-gray-400 py-10'>锦囊已空。</p>";
+    Game.inventory.forEach((i, idx) => {
+      const owner = Game.npcs.find(n => n.id === i.ownerId);
+      const ownerName = owner ? owner.name : "不知名";
+      h += `<div onclick="doGift('${id}', ${idx})" class="p-4 border rounded-xl mb-3 cursor-pointer bg-white hover:border-red-500 transition">
+        <b>${i.name}</b><br>
+        <small class='text-gray-400'>原主：${ownerName}</small>
+        <div class="text-xs text-gray-500 mt-1">${i.desc || ''}</div>
+      </div>`;
+    });
+    showListModal("择一旧物相赠", h);
+  }
+
+  function doGift(tid, itemIndex) {
+    closeModal('list-modal');
+    closeModal('interact-modal');
+
+    const target = Game.npcs.find(x => x.id === tid);
+    if (!target) return;
+
+    const k = Game.inventory[itemIndex];
+    if (!k) return;
+
+    // 从背包移除
+    Game.inventory.splice(itemIndex, 1);
+
+    addLog('you', `你将【${k.name}】赠予${target.type==='feud' ? `<span class="feud-name">${target.name}</span>` : target.name}。`);
+
+    // 初始化关系
+    Game.relationships[tid] = Game.relationships[tid] ?? (target.type==='feud' ? -50 : 0);
+
+    if (k.ownerId === tid) {
+      playSound('heartbeat');
+      Game.relationships[tid] += 45;
+      updateStats(-4, +10, +1);
+      addLog('moment', `${target.name}手指轻颤：“你竟还留着此物……”那一瞬，所有尖刺都像被收回。`);
+      updateUI();
+      return;
+    }
+
+    // 致命转赠：立刻触发囚禁结局
+    playSound('bad');
+    const owner = Game.npcs.find(n => n.id === k.ownerId);
+    const ownerName = owner ? owner.name : "原主";
+    setTimeout(() => {
+      triggerPrisonEnding(ownerName, target.name, k.name);
+    }, 600);
+  }
+
+  function triggerPrisonEnding(ownerName, targetName, itemName) {
+    const title = "结局 画地为牢";
+    const desc = `你把【${itemName}】转赠给了${targetName}。那一刻，你以为只是送出一件旧物，却不知送出的是“原主”的执念。`;
+    const reason = [
+      "触发原因（致命信物）",
+      `1）你将信物“原主：${ownerName}”转赠他人（受赠者：${targetName}）。`,
+      "2）信物在此世被视作“因果签名”，转赠等同于替人更改归属。",
+      `3）${ownerName}得知后执念爆发：不是争夺物件，而是争夺你。`,
+      "于是你被带回宗门深处。没有血，没有闹——只有再也出不去的门。"
+    ].join("\n");
+
+    showEnding(title, desc, reason, { endingType: 'prison' });
+  }
+
+  function openInventory() {
+    let h = "";
+    if (Game.inventory.length === 0) h = "<p class='text-center text-gray-400'>空空如也</p>";
+    Game.inventory.forEach(i => {
+      const owner = Game.npcs.find(n => n.id === i.ownerId);
+      const ownerName = owner ? owner.name : "不知名";
+      h += `<div class="p-4 border mb-2 bg-white rounded">
+        <b>${i.name}</b>
+        <br><span class='text-xs text-gray-500'>${i.desc || ''}（原主：${ownerName}）</span>
+      </div>`;
+    });
+    showListModal("锦囊乾坤", h);
+  }
+
+  // ========= 核心叙事（非重复） =========
+  function checkCoreStory() {
+    const y = Math.floor(Game.year);
+    if (Game.flags['story_' + y]) return false;
+
+    const pool = [];
+    if (y === 1) pool.push("【传音】江屈骞今日与钟馥蔓大婚。黄熙雅一剑劈断了学堂后的老树。");
+    if (y === 3) pool.push("【旧事】黄熙雅告白林宇轩被拒。同日，林宇轩向田丽媛告白，亦被拒绝。");
+    if (y === 8) pool.push("【大瓜】田丽媛竟与江屈骞私奔。钟馥蔓闻讯当场失态，誓言不肯善了。");
+    if (y === 12) pool.push("【江湖】有人说：你明明最冷，却最容易被牵动。");
+    if (y === 16) pool.push("【风声】有人提起顾清的名字，你竟在夜里醒了三次。");
+
+    if (pool.length) {
+      addLog('event', pickLine('core_story', pool));
+      Game.flags['story_' + y] = true;
+      return true;
+    }
+    return false;
+  }
+
+  // ========= 结局判定：精炼 + 原因解释 =========
+  function computeEndReason(tag, extra = {}) {
+    const maxAff = getMaxAffinity();
+    const maxAffName = maxAff.bestName;
+    const yearNow = Math.min(Game.maxYear, Math.floor(Game.year));
+
+    const lines = [];
+    lines.push("触发原因（因果解释）");
+    lines.push(`1）年限：第 ${yearNow} 年。`);
+    lines.push(`2）道心（断情）：${Math.floor(Game.dq)}。尘缘（羁绊）：${Math.floor(Game.cy)}。声望：${Math.floor(Game.sw)}。`);
+    lines.push(`3）你与他人的最高羁绊：${maxAffName}（${Math.floor(maxAff.bestVal)}）。`);
+
+    if (tag === 'broken') {
+      lines.push("4）你的道心归零：旁观不再成立，你被卷入红尘。");
+      lines.push("5）你频繁选择靠近与牵动，却没有给自己留退路。");
+    } else if (tag === 'ascend') {
+      lines.push("4）道心极高：你一直把“克制”当修行，把“离开”当圆满。");
+      lines.push("5）你几乎不欠任何人：所以也没有任何人能留下你。");
+    } else if (tag === 'idle') {
+      lines.push("4）你既未飞升，也未成魔：把日子过成了洞天。");
+      lines.push("5）你不追求极致，于是逃过极端的代价。");
+    } else if (tag === 'prison') {
+      lines.push("4）致命信物：转赠触发占有与执念。");
+      lines.push("5）这不是情爱胜负，而是归属被改写后的反噬。");
+    }
+
+    if (Game.flags.guMemory >= 3) {
+      lines.push(`补充）顾清记忆线推进至 ${Game.flags.guMemory} 段：你越是温柔，道心越难稳。`);
+    }
+    if ((Game.relationships['feud'] ?? -50) > 0) {
+      lines.push("补充）世仇羁绊转正：相爱相杀线已被点亮。");
+    }
+
+    return lines.join("\n");
+  }
+
+  function checkEndings() {
+    if (document.getElementById('ending-screen').classList.contains('show')) return;
+
+    if (Game.dq <= 0) {
+      showEnding(
+        "结局 红尘画中人",
+        "道心破碎。你不再是清醒的看客，而是成了他人故事里的一抹余晖。",
+        computeEndReason('broken')
+      );
+      return;
+    }
+
+    if (Game.year >= Game.maxYear) {
+      if (Game.dq >= 140) {
+        showEnding(
+          "结局 太上忘情",
+          "二十年满。你拂袖而去，万丈金光里飞升。尘世种种皆如过眼云烟。",
+          computeEndReason('ascend')
+        );
+      } else {
+        showEnding(
+          "结局 无事小神仙",
+          "期限已到。你未飞升，亦未成魔。你在山下开了一间茶铺，笑看故人戏，日子竟极好。",
+          computeEndReason('idle')
+        );
+      }
+    }
+  }
+
+  function getMaxAffinity() {
+    let bestVal = -Infinity;
+    let bestId = null;
+    Game.npcs.forEach(n => {
+      if (n.unlocked === false) return;
+      const v = Game.relationships[n.id] ?? 0;
+      if (v > bestVal) { bestVal = v; bestId = n.id; }
+    });
+    const bestNpc = Game.npcs.find(n => n.id === bestId);
+    return { bestId, bestVal: bestVal === -Infinity ? 0 : bestVal, bestName: bestNpc ? bestNpc.name : "无人" };
+  }
+
+  function showEnding(title, desc, reason, meta = {}) {
+    Game.finalTitle = title;
+    Game.finalDesc = desc;
+    Game.finalReason = reason;
+
+    document.getElementById('end-title').innerText = title;
+    document.getElementById('end-text').innerText = desc;
+    document.getElementById('end-reason').innerText = reason;
+
+    const maxAff = getMaxAffinity();
+    document.getElementById('end-chip-name').innerText = Game.name;
+    document.getElementById('end-chip-year').innerText = `${Math.min(Game.maxYear, Math.floor(Game.year))} 年`;
+    document.getElementById('end-chip-max').innerText = `羁绊最高 ${maxAff.bestName} ${Math.floor(maxAff.bestVal)}`;
+
+    openModal('ending-screen');
+
+    // 结局也记入长卷
+    addTimeline({
+      year: Math.min(Game.maxYear, Math.floor(Game.year)),
+      type: 'ending',
+      text: `${title}：${desc}`
+    });
+  }
+
+  // ========= 分享：卡片与长卷 =========
+  function generateCard() {
+    // 分享卡片：更适合社交平台
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const w = 720, h = 980;
+    canvas.width = w; canvas.height = h;
+
+    // 背景
+    drawParchment(ctx, w, h);
+
+    // 边框
+    ctx.strokeStyle = '#8f3a3a';
+    ctx.lineWidth = 14;
+    roundedRect(ctx, 38, 38, w - 76, h - 76, 28);
+    ctx.stroke();
+
+    // 标题
+    ctx.fillStyle = '#8f3a3a';
+    ctx.font = '88px "Ma Shan Zheng"';
+    ctx.textAlign = 'center';
+    ctx.fillText("无情道", w / 2, 170);
+
+    // 副题：结局名（去掉“结局 ”前缀）
+    const endName = (Game.finalTitle || "结局").replace(/^结局\s*/,'');
+    ctx.fillStyle = '#b8860b';
+    ctx.font = '54px "Ma Shan Zheng"';
+    ctx.fillText(endName, w / 2, 260);
+
+    // 道号
+    ctx.fillStyle = '#2b2b2b';
+    ctx.font = 'bold 36px "Noto Serif SC"';
+    ctx.fillText(`道号：${Game.name}`, w / 2, 340);
+
+    // 三行摘要
+    const maxAff = getMaxAffinity();
+    ctx.font = '28px "Noto Serif SC"';
+    ctx.fillStyle = '#2b2b2b';
+    const chips = [
+      `道心 ${Math.floor(Game.dq)}`,
+      `尘缘 ${Math.floor(Game.cy)}`,
+      `最高羁绊 ${maxAff.bestName} ${Math.floor(maxAff.bestVal)}`
+    ];
+    chips.forEach((t, i) => {
+      ctx.fillText(t, w / 2, 410 + i * 44);
+    });
+
+    // 结局短文（精炼）
+    ctx.fillStyle = '#2b2b2b';
+    ctx.font = '26px "Noto Serif SC"';
+    drawWrappedText(ctx, Game.finalDesc || "你走到了终点。", w / 2, 560, 30, 18, 520);
+
+    // 印章
+    drawSeal(ctx, w - 190, h - 220, "结缘");
+
+    setCanvasToModal(canvas);
+  }
+
+  function generateScroll(mode = 'life') {
+    // 长卷：写你一生与交互
+    const entries = buildLifeEntries();
+    const w = 760;
+    const baseTop = 140;
+    const lineH = 54;
+    const paddingBottom = 160;
+
+    const h = Math.max(1100, baseTop + entries.length * lineH + paddingBottom);
+
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = w;
+    canvas.height = h;
+
+    drawParchment(ctx, w, h);
+
+    // 边框
+    ctx.strokeStyle = '#2b2b2b';
+    ctx.lineWidth = 10;
+    roundedRect(ctx, 34, 34, w - 68, h - 68, 26);
+    ctx.stroke();
+
+    // 顶部题签
+    ctx.fillStyle = '#8f3a3a';
+    ctx.font = '90px "Ma Shan Zheng"';
+    ctx.textAlign = 'center';
+    ctx.fillText("结局长卷", w / 2, 150);
+
+    ctx.fillStyle = '#2b2b2b';
+    ctx.font = 'bold 34px "Noto Serif SC"';
+    ctx.fillText(`道号：${Game.name} · ${Math.min(Game.maxYear, Math.floor(Game.year))} 年`, w / 2, 220);
+
+    // 结局标题
+    ctx.fillStyle = '#b8860b';
+    ctx.font = '56px "Ma Shan Zheng"';
+    const endName = (Game.finalTitle || "结局").replace(/^结局\s*/,'');
+    ctx.fillText(endName, w / 2, 300);
+
+    // 分隔线
+    ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(80, 340);
+    ctx.lineTo(w - 80, 340);
+    ctx.stroke();
+
+    // 正文：按年写
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#2b2b2b';
+    ctx.font = '30px "Noto Serif SC"';
+
+    let y = 410;
+    entries.forEach((e, idx) => {
+      const head = `第 ${e.year} 年 · ${e.tag}`;
+      ctx.fillStyle = '#3a5a8f';
+      ctx.font = 'bold 30px "Noto Serif SC"';
+      ctx.fillText(head, 84, y);
+      y += 42;
+
+      ctx.fillStyle = '#2b2b2b';
+      ctx.font = '28px "Noto Serif SC"';
+      const used = drawWrappedTextLeft(ctx, e.text, 84, y, 30, w - 168);
+      y += used + 26;
+    });
+
+    // 末尾印章
+    drawSeal(ctx, w - 210, h - 250, "归客");
+
+    setCanvasToModal(canvas);
+  }
+
+  function buildLifeEntries() {
+    // 从 timeline 构建“年-标签-内容”
+    // timeline 里会记录你游历/交谈/赠礼/重要叙事/结局
+    const raw = Game.timeline.slice();
+
+    // 若 timeline 太少（例如玩家直接结局），补一点摘要
+    if (raw.length < 6) {
+      raw.push({ year: 1, type: 'system', text: "你入世修行，立誓不染红尘。" });
+      raw.push({ year: Math.min(Game.maxYear, Math.floor(Game.year)), type: 'system', text: "你走到终点，回首时仍像风。" });
+    }
+
+    // 聚合：同一年合并
+    const map = new Map();
+    raw.forEach(r => {
+      const y = r.year || 1;
+      if (!map.has(y)) map.set(y, []);
+      map.get(y).push(r);
+    });
+
+    const years = Array.from(map.keys()).sort((a,b)=>a-b);
+    const entries = [];
+
+    years.forEach(y => {
+      const items = map.get(y);
+
+      // 选取重点（避免太长）：优先 ending / moment / feud / memory / gift / event / system
+      const priority = { ending: 6, moment: 5, feud: 4, memory: 4, gift: 3, event: 2, system: 1, you: 1 };
+      items.sort((a,b)=> (priority[b.type]||0) - (priority[a.type]||0));
+
+      // 取前 3 条拼成一段
+      const top = items.slice(0, 3).map(it => stripHtml(it.text)).join("；");
+      const tag = pickYearTag(items);
+
+      entries.push({ year: y, tag, text: top });
+    });
+
+    return entries;
+  }
+
+  function pickYearTag(items) {
+    const types = new Set(items.map(i => i.type));
+    if (types.has('ending')) return "归处";
+    if (types.has('feud')) return "相爱相杀";
+    if (types.has('memory')) return "故人回声";
+    if (types.has('gift')) return "信物因果";
+    if (types.has('moment')) return "心动一瞬";
+    if (types.has('event')) return "红尘旁观";
+    return "修行日常";
+  }
+
+  // ========= timeline 记录 =========
+  function addTimeline(entry) {
+    Game.timeline.push(entry);
+  }
+
+  // ========= UI 工具 =========
+  function openModal(id) { document.getElementById(id).classList.add('show'); }
+  function closeModal(id) {
+    if (id) document.getElementById(id).classList.remove('show');
+    else document.querySelectorAll('.modal').forEach(m => { if (m.id !== 'ending-screen') m.classList.remove('show'); });
+  }
+
+  function showListModal(t, c) {
+    document.getElementById('list-title').innerText = t;
+    document.getElementById('list-body').innerHTML = c;
+    openModal('list-modal');
+  }
+
+  function formatName(n) {
+    if (n.type === 'feud') return `<span class="feud-name" onclick="openInteract('${n.id}')">${n.name}</span>`;
+    return `<span class="link-name" onclick="openInteract('${n.id}')">${n.name}</span>`;
+  }
+
+  function showFloater(t, c) {
+    const el = document.createElement('div');
+    el.className = 'floater';
+    el.innerText = t;
+    el.style.color = c === 'blue' ? '#3a5a8f' : (c === 'gold' ? '#b8860b' : '#8f3a3a');
+    el.style.left = '50%';
+    el.style.top = '40%';
+    document.getElementById('floater-layer').appendChild(el);
+    setTimeout(() => el.remove(), 1200);
+  }
+
+  function addLog(type, msg) {
+    const div = document.createElement('div');
+    div.className = `log-item log-${type}`;
+    div.innerHTML = msg;
+
+    const container = document.getElementById('log-container');
+    if (container) {
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    // 记入长卷 timeline（只记“可读”的）
+    const y = Math.max(1, Math.min(Game.maxYear, Math.floor(Game.year)));
+    addTimeline({ year: y, type, text: msg });
+  }
+
+  // ========= 绘图工具 =========
+  function setCanvasToModal(canvas) {
+    const img = new Image();
+    const dataUrl = canvas.toDataURL('image/png');
+    Game.lastGeneratedDataUrl = dataUrl;
+    img.src = dataUrl;
+    img.className = "max-w-full rounded border-2 border-gray-300";
+
+    document.getElementById('canvas-container').innerHTML = "";
+    document.getElementById('canvas-container').appendChild(img);
+
+    // 是否显示“一键分享”
+    const shareBtn = document.getElementById('share-btn');
+    if (navigator.share) shareBtn.classList.remove('hidden');
+    else shareBtn.classList.add('hidden');
+
+    openModal('scroll-modal');
+  }
+
+  async function shareLastImage() {
+    try {
+      if (!navigator.share || !Game.lastGeneratedDataUrl) return;
+      const blob = await (await fetch(Game.lastGeneratedDataUrl)).blob();
+      const file = new File([blob], "wuxingdao.png", { type: blob.type });
+      await navigator.share({
+        title: "无情道",
+        text: `${Game.name} 的结局：${(Game.finalTitle||"")}`,
+        files: [file]
+      });
+    } catch (e) {
+      // 分享失败不打扰玩家
+      addLog('system', "分享未成功。你可以长按图片保存。");
+    }
+  }
+
+  function drawParchment(ctx, w, h) {
+    // 简单羊皮纸质感：底色 + 轻微噪点
+    ctx.fillStyle = '#f2eadd';
+    ctx.fillRect(0, 0, w, h);
+
+    // 浅色渐变
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, 'rgba(255,255,255,0.08)');
+    g.addColorStop(1, 'rgba(0,0,0,0.04)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    // 噪点
+    ctx.fillStyle = 'rgba(0,0,0,0.03)';
+    for (let i = 0; i < 1400; i++) {
+      const x = Math.random() * w;
+      const y = Math.random() * h;
+      const r = Math.random() * 2;
+      ctx.fillRect(x, y, r, r);
+    }
+  }
+
+  function roundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawSeal(ctx, x, y, text) {
+    ctx.save();
+    ctx.fillStyle = '#8f3a3a';
+    ctx.fillRect(x, y, 120, 120);
+    ctx.fillStyle = '#fff';
+    ctx.font = '44px "Noto Serif SC"';
+    ctx.textAlign = 'center';
+    ctx.fillText(text, x + 60, y + 78);
+    ctx.restore();
+  }
+
+  function drawWrappedText(ctx, text, centerX, startY, lineGap, maxCharsPerLine, maxWidth) {
+    const lines = wrapTextByChars(text, maxCharsPerLine);
+    ctx.textAlign = 'center';
+    lines.forEach((l, i) => {
+      ctx.fillText(l, centerX, startY + i * (lineGap + 30), maxWidth);
+    });
+  }
+
+  function drawWrappedTextLeft(ctx, text, x, y, lineHeight, maxWidth) {
+    const lines = wrapTextByWidth(ctx, text, maxWidth);
+    lines.forEach((l, i) => {
+      ctx.fillText(l, x, y + i * lineHeight);
+    });
+    return lines.length * lineHeight;
+  }
+
+  function wrapTextByChars(text, n) {
+    const clean = (text || '').replace(/\s+/g, ' ').trim();
+    const arr = [];
+    for (let i = 0; i < clean.length; i += n) arr.push(clean.slice(i, i + n));
+    return arr;
+  }
+
+  function wrapTextByWidth(ctx, text, maxWidth) {
+    const clean = (text || '').replace(/\s+/g, ' ').trim();
+    const words = clean.split('');
+    const lines = [];
+    let line = "";
+    for (let i = 0; i < words.length; i++) {
+      const test = line + words[i];
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = words[i];
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function stripHtml(html) {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = html;
+    return (tmp.textContent || tmp.innerText || "").replace(/\s+/g,' ').trim();
+  }
+</script>
+
+</body>
+</html>
